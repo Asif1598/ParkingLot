@@ -10,6 +10,8 @@ import java.util.List;
 @Repository
 public interface ParkingFloorRepository extends JpaRepository {
        List<ParkingSpot>findByFloorIdAndAvailable(int floorId);
+       ParkingSpot findFirstByFloorIdAndAvailable(int floorId);
+
        ParkingSpot getParkingSportById(int id);
        ParkingSpot save(ParkingSpot parkingSlot);
        ParkingSpot getAvailableParkingSpot(int floorId);

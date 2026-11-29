@@ -10,14 +10,6 @@ import java.util.List;
 
 @Getter @Setter @Builder
 public class ParkingFloor {
-    ParkingFloorRepository parkingFloorRepository;
     private int floorNo;
-    List<ParkingLot>parkingLots;
-   public List<ParkingSpot> getAllParkingSpots(int floorNo){
-      return  parkingFloorRepository.findByFloorIdAndAvailable(floorNo);
-    }
-
-    public ParkingSpot getAvailableParkingSpot(int floorNo){
-        return  parkingFloorRepository.getAvailableParkingSpot(floorNo);
-    }
+    List<ParkingLot> parkingLots;
 }

@@ -14,16 +14,19 @@ public class ParkingLot {
     private final Map<String, ExitGate> exitGates = new HashMap<>(); //
     private final List<ParkingFloor> parkingFloors = new ArrayList<>();//
 
+    ExitGateService exitGateService;
+    EntryGateService entryGateService;
+
     public Ticket park(String entryGateNumber, Vehicle vehicle, ParkingPriority priority) {
         EntryGate gate = entryGates.get(entryGateNumber);
         if (gate == null) throw new IllegalArgumentException("Invalid entry gate");
-        return gate.parkVehicleWithStrategy(gate.getGateNumber() ,priority, vehicle);
+        return entryGateService.parkVehicleWithStrategy(gate.getGateNumber() ,priority, vehicle);
     }
 
     public Payment unpark(String exitGateNumber, Ticket ticket, Vehicle vehicle, PaymentType paymentType) {
         ExitGate gate = exitGates.get(exitGateNumber);
         if (gate == null) throw new IllegalArgumentException("Invalid exit gate");
-        return gate.unParkVehicle(ticket, vehicle, paymentType);
+        return exitGateService.unParkVehicle(ticket, vehicle, paymentType);
     }
 
     public List<ParkingFloor> getParkingFloors() {
