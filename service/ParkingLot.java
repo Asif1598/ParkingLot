@@ -23,7 +23,7 @@ public class ParkingLot {
         return entryGateService.parkVehicleWithStrategy(gate.getGateNumber() ,priority, vehicle);
     }
 
-    public Payment unpark(String exitGateNumber, Ticket ticket, Vehicle vehicle, PaymentType paymentType) {
+    public Payment unPark(String exitGateNumber, Ticket ticket, Vehicle vehicle, PaymentType paymentType) {
         ExitGate gate = exitGates.get(exitGateNumber);
         if (gate == null) throw new IllegalArgumentException("Invalid exit gate");
         return exitGateService.unParkVehicle(ticket, vehicle, paymentType);

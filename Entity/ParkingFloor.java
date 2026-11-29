@@ -11,5 +11,5 @@ import java.util.List;
 @Getter @Setter @Builder
 public class ParkingFloor {
     private int floorNo;
-    List<ParkingLot> parkingLots;
+    List<ParkingSpot> parkingLots;
 }
